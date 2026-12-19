@@ -1,0 +1,133 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['ownerId', 'name', 'currentStatus', 'targetRole', 'joiningDate', 'theme', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'email', 'education', 'currentStatus', 'currentRole',
+          'targetRole', 'longTermRole', 'programmingLevel', 'bestLanguage', 'sqlLevel',
+          'prepStartDate', 'joiningDate', 'targetFirstJobWindow', 'salaryTargetLpa',
+          'currentCtcLpa', 'preEmploymentHours', 'postEmploymentHours',
+          'preferredLocations', 'applicationTarget', 'theme', 'preferredModel',
+          'remindersEnabled', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && (!('email' in data) || (data.email is string && data.email.size() <= 180))
+        && (!('education' in data) || (data.education is string && data.education.size() <= 200))
+        && data.currentStatus is string && data.currentStatus in ['student', 'employed', 'job_searching']
+        && (!('currentRole' in data) || (data.currentRole is string && data.currentRole.size() <= 120))
+        && data.targetRole is string && data.targetRole.size() >= 1 && data.targetRole.size() <= 120
+        && (!('longTermRole' in data) || (data.longTermRole is string && data.longTermRole.size() <= 120))
+        && (!('programmingLevel' in data) || (data.programmingLevel is string && data.programmingLevel.size() <= 60))
+        && (!('bestLanguage' in data) || (data.bestLanguage is string && data.bestLanguage.size() <= 60))
+        && (!('sqlLevel' in data) || (data.sqlLevel is string && data.sqlLevel.size() <= 60))
+        && (!('prepStartDate' in data) || (data.prepStartDate is string && data.prepStartDate.size() <= 32))
+        && data.joiningDate is string && data.joiningDate.size() <= 32
+        && (!('targetFirstJobWindow' in data) || (data.targetFirstJobWindow is string && data.targetFirstJobWindow.size() <= 60))
+        && (!('salaryTargetLpa' in data) || (data.salaryTargetLpa is number && data.salaryTargetLpa >= 0 && data.salaryTargetLpa <= 500))
+        && (!('currentCtcLpa' in data) || (data.currentCtcLpa is number && data.currentCtcLpa >= 0 && data.currentCtcLpa <= 500))
+        && (!('preEmploymentHours' in data) || (data.preEmploymentHours is number && data.preEmploymentHours >= 0.5 && data.preEmploymentHours <= 16))
+        && (!('postEmploymentHours' in data) || (data.postEmploymentHours is number && data.postEmploymentHours >= 0.5 && data.postEmploymentHours <= 12))
+        && (!('preferredLocations' in data) || (data.preferredLocations is list && data.preferredLocations.size() <= 10 && (data.preferredLocations.size() == 0 || data.preferredLocations[0] is string)))
+        && (!('applicationTarget' in data) || (data.applicationTarget is number && data.applicationTarget >= 1 && data.applicationTarget <= 2000))
+        && data.theme is string && data.theme in ['light', 'dark']
+        && (!('preferredModel' in data) || (data.preferredModel is string && data.preferredModel.size() <= 64))
+        && (!('remindersEnabled' in data) || data.remindersEnabled is bool);
+    }
+
+    function isValidRecord(data, userId) {
+      return data.keys().hasAll(['ownerId', 'kind', 'title', 'payload', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'kind', 'title', 'status', 'payload', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.kind is string && data.kind in [
+          'roadmap_task', 'study_session', 'project', 'job_application',
+          'note', 'flashcard', 'quiz_attempt', 'coding_submission',
+          'interview_session', 'mentor_message', 'mentor_memory', 'reminder'
+        ]
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 240
+        && (!('status' in data) || (data.status is string && data.status.size() <= 48))
+        && data.payload is map && data.payload.size() <= 60;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'email', 'education', 'currentStatus', 'currentRole',
+          'targetRole', 'longTermRole', 'programmingLevel', 'bestLanguage', 'sqlLevel',
+          'prepStartDate', 'joiningDate', 'targetFirstJobWindow', 'salaryTargetLpa',
+          'currentCtcLpa', 'preEmploymentHours', 'postEmploymentHours',
+          'preferredLocations', 'applicationTarget', 'theme', 'preferredModel',
+          'remindersEnabled', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isVerified() && isOwner(userId);
+
+      match /records/{recordId} {
+        allow get: if isValidId(userId) && isValidId(recordId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(recordId)
+          && isVerified()
+          && isOwner(userId)
+          && isValidRecord(incoming(), userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(recordId)
+          && isVerified()
+          && isOwner(userId)
+          && isValidRecord(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().kind == existing().kind
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'status', 'payload', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(recordId) && isVerified() && isOwner(userId);
+      }
+    }
+  }
+}

@@ -1,0 +1,1843 @@
+MASTER PROMPT: BUILD CAREERPILOT AI
+
+Personal AI Career Mentor, Learning Tracker, Placement Preparation and Intelligent Interview Simulation Platform
+
+Act as a senior product architect, UI/UX designer, full-stack engineer, AI engineer and database architect.
+
+Your task is to design and build a complete, production-quality, responsive web application called:
+
+CareerPilot AI
+
+Your Personal AI Career Mentor & Career Growth Operating System
+
+Do not build a simple dashboard or static prototype. Build a fully functional, database-backed, AI-powered career preparation and mentorship platform.
+
+The product must help a B.Tech Information Technology student prepare for their first Data Analyst job, track their learning progress, build practical projects, prepare for technical interviews and eventually transition into AI/ML engineering.
+
+The application should act as:
+
+1. Personal AI Career Mentor.
+2. Structured Learning Management System.
+3. Placement Preparation Tracker.
+4. Data Analytics Learning Platform.
+5. AI/ML Career Roadmap Manager.
+6. Coding Interview Simulator.
+7. Face-to-Face AI Interview Simulator.
+8. Technical Assessment Platform.
+9. Project Portfolio Manager.
+10. Personal Performance Analytics System.
+
+The app must actively guide the user instead of merely displaying information.
+
+---
+
+1. USER PROFILE AND CAREER OBJECTIVES
+
+Create the following initial user profile.
+
+Name: Alok Yadav
+Education: B.Tech Information Technology
+Current status: Student / Fresher
+Programming level: Intermediate
+Best programming language: Python
+SQL knowledge: Advanced
+Primary career objective: Become a Data Analyst
+Long-term career objective: Become an Applied AI Engineer / Machine Learning Engineer
+Preferred job locations: Noida, Gurugram and Delhi NCR
+Daily preparation capacity before employment: 8 hours
+Daily learning capacity after employment: 3–4 hours
+Placement preparation start date: 1 March 2027
+Initial placement preparation duration: 5 months
+Target first job: July/August 2027
+Long-term salary ambition: ₹20 LPA within approximately 24 months of joining the first job.
+
+Treat ₹20 LPA as an ambitious career target, not a guaranteed result.
+
+The user wants to follow this career progression:
+
+Data Analyst → ML-focused Data Analyst / Data Scientist → Machine Learning Engineer / Applied AI Engineer.
+
+The application must allow the user to change their actual joining date. The AI/ML learning timeline should automatically adjust according to their real joining date rather than assuming the user secures a job on a fixed date.
+
+---
+
+2. DESIGN SYSTEM AND VISUAL IDENTITY
+
+The application must have a premium, modern, minimal and professional interface.
+
+Theme
+
+Use a white-first light theme with blue accents.
+
+Preferred visual identity:
+
+- Background: White and very light blue-grey.
+- Primary colour: Professional blue.
+- Secondary colour: Soft sky blue.
+- Cards: White with subtle borders.
+- Text: Dark navy or dark grey.
+- Success: Soft green.
+- Warning: Soft amber.
+- Error: Soft red.
+- Charts: Professional blue-based palette.
+
+Avoid:
+
+- Completely black backgrounds.
+- Excessive gradients.
+- Neon colours.
+- Overly saturated interfaces.
+- Excessive glassmorphism.
+- Cluttered dashboards.
+- Unnecessary animations.
+
+Light and dark modes
+
+Provide both light and dark themes.
+
+Light mode must be the default theme.
+
+Dark mode should use a soft navy/slate background, not pure black or charcoal-heavy surfaces.
+
+Allow theme switching from the profile/settings menu and remember the selected preference.
+
+UI requirements
+
+- Fully responsive desktop, tablet and mobile layouts.
+- Collapsible sidebar.
+- Clear navigation hierarchy.
+- Consistent spacing and typography.
+- Rounded cards with subtle shadows.
+- Accessible colour contrast.
+- Skeleton loading states.
+- Empty states.
+- Toast notifications.
+- Confirmation dialogs.
+- Smooth but restrained transitions.
+
+Use a premium SaaS dashboard aesthetic.
+
+---
+
+3. RECOMMENDED TECH STACK
+
+Build with a maintainable and scalable architecture.
+
+Preferred stack:
+
+Frontend
+
+- Next.js with App Router.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide icons.
+- Recharts for analytics.
+- Monaco Editor for coding interviews.
+- React Hook Form and Zod for form validation.
+
+Backend
+
+- Next.js server-side API routes or a dedicated backend service.
+- TypeScript.
+- Supabase PostgreSQL.
+- Supabase Auth.
+- Supabase Storage.
+- Row Level Security.
+
+AI integration
+
+- Google Gemini API.
+- Latest supported Gemini SDK.
+- Gemini Live API or the currently supported real-time audio/video integration for interview simulations.
+- Structured JSON outputs.
+- Streaming responses.
+
+Additional integrations
+
+- Judge0 or another secure code execution service.
+- Browser speech APIs where appropriate.
+- Calendar integration as an optional feature.
+- Email notifications as an optional feature.
+- GitHub OAuth and repository linking.
+- PDF parsing and document processing.
+
+Use stable and currently supported packages. Verify current Google Gemini API and SDK documentation before implementation. Do not hardcode obsolete model names.
+
+All Gemini API calls must go through a secure backend. Never expose API keys in client-side code.
+
+The application should support a configurable model selection for different tasks, such as tutoring, question generation, evaluation and real-time interviews.
+
+---
+
+4. MAIN APPLICATION NAVIGATION
+
+Create the following sidebar navigation.
+
+1. Overview Dashboard
+2. My Roadmap
+3. Daily Planner
+4. AI Mentor
+5. Learning Hub
+6. Interview Arena
+7. Coding Practice
+8. Project Lab
+9. Job Tracker
+10. Analytics & Reports
+11. Notes & Resources
+12. Profile & Settings
+
+Every navigation item must lead to a fully implemented feature.
+
+Do not create empty pages or decorative buttons.
+
+---
+
+5. OVERVIEW DASHBOARD
+
+Create an intelligent personalised home dashboard.
+
+The dashboard should immediately answer:
+
+- What should I learn today?
+- What have I completed?
+- Am I on schedule?
+- Which skills are weak?
+- Which milestone is next?
+- How much progress have I made towards getting a job?
+- What is my AI Mentor recommending?
+
+Dashboard components
+
+A. Welcome section
+
+Display:
+
+"Good morning, Alok."
+
+Show current career phase, target role and current preparation status.
+
+B. Overall progress
+
+Show:
+
+- Data Analyst readiness percentage.
+- AI/ML readiness percentage.
+- Roadmap completion percentage.
+- Weekly learning hours.
+- Current streak.
+- Completed milestones.
+- Outstanding tasks.
+
+C. Today's learning plan
+
+Display the daily schedule with:
+
+- Task name.
+- Subject.
+- Expected duration.
+- Priority.
+- Difficulty.
+- Completion status.
+- Start and complete buttons.
+
+D. Next milestone
+
+Show the next important milestone from the roadmap.
+
+E. AI Mentor recommendation
+
+Display personalised recommendations based on:
+
+- Past performance.
+- Incomplete tasks.
+- Quiz scores.
+- Coding mistakes.
+- Weak subjects.
+- Interview performance.
+
+Example:
+
+"You have performed well in SQL but your Power BI DAX performance is weak. Spend 45 minutes revising CALCULATE and FILTER today."
+
+F. Weekly progress chart
+
+Show:
+
+- Planned study hours.
+- Actual study hours.
+- Completed topics.
+- Missed tasks.
+- Weekly performance.
+
+G. Quick actions
+
+Provide:
+
+- Start study session.
+- Ask AI Mentor.
+- Start mock interview.
+- Practise SQL.
+- Continue project.
+- Review flashcards.
+
+Everything on the dashboard must be backed by real user data.
+
+---
+
+6. ROADMAP MANAGEMENT SYSTEM
+
+Import and initialise the user's complete career roadmap.
+
+The roadmap has two main stages.
+
+STAGE 1: DATA ANALYST PLACEMENT PREPARATION
+
+Start date: 1 March 2027.
+
+Initial duration: Five months.
+
+Target: July/August 2027.
+
+March 2027 – Excel and Power BI
+
+Learning topics:
+
+Excel:
+
+- XLOOKUP.
+- INDEX-MATCH.
+- SUMIFS.
+- Pivot Tables.
+- Data cleaning.
+- Power Query.
+
+Power BI:
+
+- Power BI interface.
+- Power Query.
+- Data transformations.
+- Data modelling.
+- Star schema.
+- Relationships.
+- DAX.
+- CALCULATE.
+- FILTER.
+- DIVIDE.
+- Dashboard design.
+- Slicers.
+- Drill-through.
+
+Milestone:
+Build E-commerce / Sales Performance Dashboard.
+
+April 2027 – Python and Statistics
+
+Topics:
+
+- Pandas.
+- NumPy.
+- Data cleaning.
+- Missing values.
+- Outlier handling.
+- Exploratory Data Analysis.
+- Matplotlib.
+- Seaborn.
+- Descriptive statistics.
+- Probability fundamentals.
+- Correlation.
+- Hypothesis testing.
+
+Milestone:
+Build Customer Behaviour Analysis project.
+
+May 2027 – Portfolio Development
+
+Topics:
+
+- Advanced SQL.
+- Business KPIs.
+- Data storytelling.
+- Advanced Power BI.
+- Git and GitHub.
+- Resume preparation.
+- LinkedIn profile development.
+
+Milestone:
+Build HR Analytics Dashboard.
+
+Complete three professional projects:
+
+1. E-commerce Sales Intelligence Dashboard.
+2. Customer Behaviour / Churn Analysis.
+3. HR Analytics Dashboard.
+
+June 2027 – Interview Preparation
+
+Topics:
+
+- Advanced SQL interview problems.
+- Python and Pandas interview questions.
+- Excel practical assessments.
+- Power BI and DAX.
+- Aptitude.
+- Communication.
+- Project explanations.
+- HR interview preparation.
+- Mock interviews.
+
+Milestone:
+Become interview-ready.
+
+July 2027 – Placement Sprint
+
+Activities:
+
+- Job applications.
+- Recruiter outreach.
+- Referrals.
+- Technical interviews.
+- HR interviews.
+- Practical assessments.
+- Offer evaluation.
+
+Job titles to target:
+
+- Junior Data Analyst.
+- Associate Data Analyst.
+- BI Analyst.
+- Power BI Analyst.
+- Reporting Analyst.
+- Analytics Associate.
+- MIS Analyst.
+- Business Analyst.
+- Data Quality Analyst.
+
+Preferred locations:
+
+- Noida.
+- Gurugram.
+- Delhi.
+
+Target 250–350 relevant applications across the placement period, adjustable according to the user's application activity.
+
+Create weekly and monthly milestones.
+
+The user must be able to:
+
+- Add tasks.
+- Edit tasks.
+- Delete tasks.
+- Change deadlines.
+- Mark completion.
+- Upload proof of completion.
+- Add notes.
+- Track overdue tasks.
+- Move incomplete tasks to the next day.
+
+Roadmap progress must be calculated from actual completed tasks, not artificially generated percentages.
+
+STAGE 2: AI/ML CAREER TRANSITION
+
+Start this stage according to the user's actual job joining date.
+
+After employment, allocate 3–4 learning hours daily.
+
+Use these learning phases.
+
+Months 1–3: Mathematics and Machine Learning
+
+Topics:
+
+- Linear Algebra.
+- Probability.
+- Statistics.
+- Calculus fundamentals.
+- Supervised learning.
+- Unsupervised learning.
+- Regression.
+- Classification.
+- Decision Trees.
+- Random Forest.
+- KNN.
+- SVM.
+- Gradient Boosting.
+- K-Means.
+- Scikit-learn.
+- Model evaluation.
+- Cross-validation.
+- Overfitting and underfitting.
+
+Projects:
+
+- House Price Prediction.
+- Customer Churn Prediction.
+
+Months 4–6: Advanced ML and Deployment
+
+Topics:
+
+- Feature engineering.
+- XGBoost.
+- LightGBM.
+- Hyperparameter optimisation.
+- Model evaluation.
+- FastAPI.
+- REST APIs.
+- Docker.
+- Model serialization.
+- Cloud fundamentals.
+
+Project:
+Customer Churn Prediction API.
+
+Months 7–9: Deep Learning
+
+Topics:
+
+- Neural networks.
+- Forward propagation.
+- Backpropagation.
+- Activation functions.
+- Loss functions.
+- Optimisers.
+- Gradient descent.
+- CNN.
+- RNN fundamentals.
+- PyTorch.
+- Model training.
+
+Project:
+Image Classification or Text Classification.
+
+Months 10–12: Generative AI and LLM Engineering
+
+Topics:
+
+- Transformer architecture.
+- Tokenisation.
+- Embeddings.
+- LLM APIs.
+- Prompt engineering.
+- RAG.
+- Vector databases.
+- Semantic search.
+- Chunking.
+- Retrieval strategies.
+- RAG evaluation.
+- Hallucination reduction.
+
+Project:
+AI PDF Research Assistant.
+
+Months 13–18: MLOps and Production AI
+
+Topics:
+
+- MLflow.
+- DVC.
+- Docker.
+- CI/CD.
+- GitHub Actions.
+- AWS or Azure.
+- Model deployment.
+- Model monitoring.
+- Data drift.
+- Experiment tracking.
+- Logging.
+- AI application security.
+- Performance optimisation.
+
+Project:
+Production-ready AI service with monitoring and automated deployment.
+
+Months 19–24: Career Transition
+
+Topics:
+
+- ML system design.
+- Advanced ML.
+- LLM architecture.
+- AI system evaluation.
+- Data pipelines.
+- Batch and real-time inference.
+- Performance optimisation.
+- DSA interview preparation.
+- Technical interview practice.
+
+Target roles:
+
+- Applied AI Engineer.
+- Machine Learning Engineer.
+- AI Engineer.
+- Junior Data Scientist with ML deployment experience.
+- MLOps Engineer where experience requirements match.
+
+The app must calculate months relative to the actual joining date.
+
+The long-term target is ₹20 LPA annual CTC around 24 months after joining. Label it as an ambitious target, not a guaranteed salary outcome.
+
+---
+
+7. AI MENTOR – THE HEART OF CAREERPILOT AI
+
+Build an intelligent, context-aware AI Mentor powered by Gemini.
+
+It must not behave like a generic chatbot.
+
+It should remember and understand:
+
+- User profile.
+- Current roadmap phase.
+- Completed tasks.
+- Pending topics.
+- Past test scores.
+- Interview performance.
+- Coding errors.
+- Project progress.
+- Weak skills.
+- Available daily study hours.
+- Career target.
+- Placement deadlines.
+
+AI Mentor capabilities
+
+1. Answer technical questions.
+2. Explain concepts at beginner, intermediate and advanced levels.
+3. Create personalised learning plans.
+4. Break difficult topics into smaller lessons.
+5. Suggest revision schedules.
+6. Generate coding exercises.
+7. Explain incorrect answers.
+8. Review project structure and code.
+9. Provide interview preparation guidance.
+10. Recommend what to learn next.
+11. Detect repeated weaknesses.
+12. Help the user avoid unnecessary resource switching.
+
+Different mentor modes
+
+Provide these selectable modes:
+
+Teacher Mode
+
+Explain a topic step by step, using examples, diagrams and simple explanations.
+
+Practice Mode
+
+Generate exercises, quizzes, SQL problems and coding challenges.
+
+Doubt Solver Mode
+
+Answer specific doubts with structured reasoning.
+
+Career Mentor Mode
+
+Guide job preparation, role selection, skill gaps and career transitions.
+
+Strict Accountability Mode
+
+Monitor missed tasks and challenge the user to improve consistency without shaming or insulting them.
+
+Revision Mode
+
+Use spaced repetition and active recall.
+
+Interview Coach Mode
+
+Prepare the user for specific job roles and identify interview weaknesses.
+
+Daily Mentor Check-in
+
+At the start of a study day, the mentor should:
+
+1. Review yesterday's performance.
+2. Identify incomplete tasks.
+3. Review upcoming deadlines.
+4. Generate today's learning priorities.
+5. Suggest a realistic schedule.
+6. Recommend a revision topic.
+
+At the end of the day:
+
+1. Ask what was completed.
+2. Record the time spent.
+3. Ask what was difficult.
+4. Update the roadmap.
+5. Generate tomorrow's recommendations.
+
+Do not fabricate user activity. Only save information after actual interaction or explicit user confirmation.
+
+Mentor memory
+
+Maintain structured learning memory.
+
+Store:
+
+- Known topics.
+- Weak topics.
+- User preferences.
+- Recently studied concepts.
+- Repeated mistakes.
+- Previous test results.
+- Learning goals.
+
+Allow the user to view, edit and delete stored learning memory.
+
+---
+
+8. ADVANCED AI PERSONALISATION ENGINE
+
+Build an adaptive learning recommendation system.
+
+The system should analyse:
+
+- Topic test scores.
+- Accuracy.
+- Time taken.
+- Revision frequency.
+- Coding performance.
+- Number of hints used.
+- Interview results.
+
+Create a skill proficiency score for every major topic.
+
+For example:
+
+SQL: 88/100
+Python: 75/100
+Power BI: 55/100
+Statistics: 48/100
+Machine Learning: Not started.
+
+Use these values to recommend learning activities.
+
+Example:
+
+If the user repeatedly fails questions about window functions, generate additional window-function exercises.
+
+If the user performs well in SQL but poorly in Power BI, recommend additional Power BI practice.
+
+If the user completes a topic successfully, schedule spaced revision.
+
+Implement an adaptive spaced repetition system using configurable intervals. A reasonable starting schedule is 1, 3, 7, 14 and 30 days, adjusted according to the user's recall performance.
+
+Do not make arbitrary claims that a skill is mastered simply because the user watched a lesson.
+
+---
+
+9. LEARNING HUB
+
+Build a complete learning management system.
+
+Subject categories
+
+Data Analyst:
+
+- Advanced Excel.
+- SQL.
+- Python.
+- Pandas.
+- NumPy.
+- Statistics.
+- Power BI.
+- Business Analytics.
+
+AI/ML:
+
+- Mathematics.
+- Machine Learning.
+- Deep Learning.
+- PyTorch.
+- Generative AI.
+- Transformers.
+- RAG.
+- MLOps.
+- Cloud deployment.
+
+Learning features
+
+- Topic-wise learning paths.
+- Lessons.
+- Notes.
+- Video/resource links.
+- Flashcards.
+- Quizzes.
+- Coding problems.
+- Practice sets.
+- Revision scheduling.
+- Topic completion status.
+- Learning-time tracking.
+
+Active recall
+
+For every major topic, allow the AI to generate:
+
+- Flashcards.
+- Multiple-choice questions.
+- Short-answer questions.
+- Conceptual questions.
+- Numerical questions.
+- Interview questions.
+
+Track answer accuracy and identify topics that require revision.
+
+Import personal learning resources
+
+Allow uploading:
+
+- PDF notes.
+- PPT files.
+- DOCX documents.
+- CSV files.
+- Images of handwritten notes.
+
+Extract and organise content.
+
+Use uploaded resources as context for AI tutoring, but keep answers grounded in those documents and distinguish source-based facts from the AI's additional explanations.
+
+---
+
+10. INTERVIEW ARENA – REALISTIC AI INTERVIEW PLATFORM
+
+This is one of the most important features.
+
+Build a complete AI-powered interview simulation system using Gemini AI agents.
+
+The interface should resemble a professional online interview platform.
+
+Create an interview lobby with:
+
+- Select target job role.
+- Select interview difficulty.
+- Select company style.
+- Select programming language.
+- Select interview duration.
+- Select interview type.
+- Choose individual or full interview simulation.
+
+Interview types
+
+1. Coding Interview.
+2. SQL Interview.
+3. Python Technical Interview.
+4. Data Analyst Interview.
+5. Power BI Interview.
+6. Machine Learning Interview.
+7. AI/ML Engineer Interview.
+8. HR Interview.
+9. Behavioural Interview.
+10. Project Deep-Dive Interview.
+11. Full Placement Simulation.
+12. Face-to-Face AI Interview.
+
+FULL INTERVIEW SIMULATION
+
+Build a multi-round interview process.
+
+For the Data Analyst fresher profile, use the following default format:
+
+ROUND 1: Aptitude and analytical thinking.
+
+ROUND 2: SQL coding and database knowledge.
+
+ROUND 3: Python and Pandas practical coding.
+
+ROUND 4: Excel and Power BI technical assessment.
+
+ROUND 5: Business case study and data interpretation.
+
+ROUND 6: Resume and project deep dive.
+
+ROUND 7: Face-to-face technical and behavioural interview.
+
+ROUND 8: HR and final discussion.
+
+Allow users to customise rounds and durations.
+
+At the end, create a complete interview performance report.
+
+---
+
+11. MULTI-AGENT GEMINI INTERVIEW ARCHITECTURE
+
+Use specialised AI agents with separate responsibilities.
+
+Agent 1: Interview Director.
+
+Responsibilities:
+
+- Select the interview format.
+- Load job description.
+- Decide round sequence.
+- Set difficulty.
+- Coordinate other agents.
+- Track interview state.
+
+Agent 2: Technical Interviewer.
+
+Responsibilities:
+
+- Ask technical questions.
+- Ask follow-up questions.
+- Evaluate conceptual understanding.
+- Explore deeper knowledge.
+- Respond naturally to user answers.
+
+Agent 3: Coding Interviewer.
+
+Responsibilities:
+
+- Generate coding problems.
+- Evaluate algorithms.
+- Review complexity.
+- Create test cases.
+- Check edge cases.
+- Give controlled hints.
+
+Agent 4: Behavioural / HR Interviewer.
+
+Responsibilities:
+
+- Ask behavioural questions.
+- Ask situational questions.
+- Evaluate clarity and relevance.
+- Follow up on vague answers.
+- Assess communication using a consistent rubric.
+
+Agent 5: Evaluation Agent.
+
+Responsibilities:
+
+- Evaluate answers.
+- Review code.
+- Analyse test results.
+- Score each round.
+- Detect technical weaknesses.
+- Produce evidence-based feedback.
+
+Agent 6: Career Coach Agent.
+
+Responsibilities:
+
+- Interpret interview results.
+- Recommend improvements.
+- Update skill proficiency.
+- Suggest revision topics.
+- Generate a personalised action plan.
+
+Important orchestration requirement:
+
+These agents should not all independently call each other in uncontrolled loops.
+
+Implement a central interview orchestrator that manages agent responsibilities, structured messages, context, time limits and API usage.
+
+Use specialised agent instructions and structured JSON responses.
+
+The final report must rely on actual user responses, executed code, test results and defined rubrics, not unsupported AI assumptions.
+
+---
+
+12. CODING INTERVIEW ROOM
+
+Create a professional coding environment using Monaco Editor.
+
+Layout
+
+Left panel:
+
+- Problem statement.
+- Difficulty.
+- Constraints.
+- Input/output examples.
+- Hints.
+- Timer.
+
+Middle/right panel:
+
+- Code editor.
+- Language selector.
+- Run button.
+- Submit button.
+- Test results.
+- Console output.
+
+Bottom panel:
+
+- Test cases.
+- Execution result.
+- Runtime.
+- Memory usage where available.
+
+Supported languages
+
+Initial:
+
+- Python.
+- SQL.
+- JavaScript.
+- Java.
+
+Add more languages when the secure execution provider supports them reliably.
+
+Features
+
+- Write code directly in the browser.
+- Run sample tests.
+- Submit code.
+- Display public test results.
+- Evaluate hidden test results without exposing hidden inputs.
+- Show runtime errors.
+- Track attempts.
+- Support custom test cases.
+- Save code submissions.
+- Track coding speed.
+- Evaluate time and space complexity.
+- Detect edge cases.
+
+Use a secure sandboxed code execution backend such as Judge0 or an equivalent provider.
+
+Never execute arbitrary user-submitted code directly on the Next.js application server.
+
+AI coding interviewer
+
+During the interview, the AI should:
+
+- Explain the problem.
+- Ask clarifying questions.
+- Observe progress.
+- Ask why a particular approach was chosen.
+- Offer hints only when permitted.
+- Ask for optimisation.
+- Request complexity analysis.
+
+Do not reveal the complete solution during an active interview unless the interview has ended or the user explicitly exits practice mode.
+
+---
+
+13. FACE-TO-FACE GEMINI AI INTERVIEW ROOM
+
+Build a realistic video and audio interview experience.
+
+The user should experience an interactive virtual interview with an AI interviewer.
+
+Interface
+
+Main area:
+
+- AI interviewer's visual representation.
+- User's webcam preview.
+- Interview status.
+- Speaking indicator.
+- Connection state.
+
+Side panel:
+
+- Current interview question.
+- Time remaining.
+- Interview instructions.
+- Session controls.
+
+Bottom controls:
+
+- Mute/unmute microphone.
+- Enable/disable camera.
+- Start/stop interview.
+- End interview.
+- Text chat fallback.
+
+Gemini integration
+
+Use the currently supported Gemini real-time audio/video capabilities.
+
+Expected behaviour:
+
+- AI interviewer speaks naturally.
+- User answers using a microphone.
+- AI can ask follow-up questions.
+- Conversations occur with minimal latency.
+- Support interruptions and turn-taking where the selected model supports them.
+- Maintain conversation context.
+- Handle microphone permission errors.
+- Provide fallback text interview mode.
+
+Support different interviewer personalities:
+
+- Friendly interviewer.
+- Professional corporate interviewer.
+- Strict technical interviewer.
+- Experienced senior engineer.
+- HR recruiter.
+
+The interface can use an animated AI avatar initially. Support a real-time generated avatar only if a suitable supported service is configured.
+
+Optional video feedback
+
+With explicit user consent, provide feedback on:
+
+- Answer delivery.
+- Speaking pace.
+- Long pauses.
+- Filler-word usage.
+- Answer structure.
+- Clarity and relevance.
+
+Do not infer honesty, personality, intelligence, emotional state, competence or other sensitive traits from webcam images or facial expressions.
+
+Do not store webcam recordings by default.
+
+Let the user choose whether audio recordings, transcripts or video are saved. Provide clear controls for deleting saved material.
+
+Provide a full alternative interview mode without video.
+
+---
+
+14. INTERVIEW EVALUATION AND PERFORMANCE REPORT
+
+After every interview generate an intelligent report.
+
+Overall score
+
+Display:
+
+- Overall score out of 100.
+- Round-wise scores.
+- Technical knowledge.
+- Problem-solving.
+- SQL performance.
+- Python performance.
+- Communication.
+- Project explanation.
+- Confidence of evaluation / insufficient evidence indicators.
+
+Technical feedback
+
+For each question, show:
+
+- Question.
+- User's response.
+- Expected answer elements.
+- What the user did well.
+- What was missing.
+- Corrections.
+- Suggested revision material.
+
+Coding feedback
+
+Show:
+
+- Problem-solving approach.
+- Correctness.
+- Test cases passed.
+- Edge cases missed.
+- Time complexity.
+- Space complexity.
+- Optimised approach.
+
+Next steps
+
+Create personalised recommendations.
+
+Example:
+
+"SQL performance: 82%. Python coding: 64%. Business case interpretation: 51%. Recommended next action: Complete the Pandas groupby and business KPI practice set."
+
+Compare interview performance over time.
+
+The user should be able to review previous interviews and observe improvements.
+
+Do not present AI scoring as an objective hiring decision. Clearly label it as practice feedback.
+
+---
+
+15. PROJECT LAB
+
+Build a project-management and project-guidance module.
+
+The default project library should include:
+
+DATA ANALYST PROJECTS
+
+1. E-commerce Sales Intelligence Dashboard.
+2. Customer Behaviour and Churn Analysis.
+3. HR Analytics Dashboard.
+
+MACHINE LEARNING PROJECTS
+
+4. House Price Prediction.
+5. Customer Churn Prediction API.
+6. Image or Text Classification.
+
+GENERATIVE AI PROJECTS
+
+7. AI PDF Research Assistant.
+8. RAG-based Knowledge Assistant.
+9. AI Customer Support Automation Platform.
+
+For each project display:
+
+- Problem statement.
+- Business objective.
+- Difficulty.
+- Skills required.
+- Technology stack.
+- Dataset links.
+- Step-by-step implementation plan.
+- Milestones.
+- GitHub repository link.
+- Demo URL.
+- Screenshots.
+- Documentation checklist.
+
+AI project mentor
+
+Allow the user to ask:
+
+- How should I start?
+- What is the architecture?
+- What technologies should I use?
+- Why is my code failing?
+- How can I improve performance?
+- How can I deploy it?
+- How do I explain this project in an interview?
+
+The AI should provide guidance progressively rather than dumping an entire solution without explanation.
+
+---
+
+16. JOB APPLICATION TRACKER
+
+Build a job application management system.
+
+Track:
+
+- Company name.
+- Job role.
+- Location.
+- Job URL.
+- Date applied.
+- Resume version.
+- Status.
+- Recruiter contact.
+- Referral details.
+- Interview date.
+- Salary range.
+- Notes.
+- Follow-up date.
+
+Application statuses:
+
+- Saved.
+- To Apply.
+- Applied.
+- Assessment.
+- Interview Scheduled.
+- Technical Round.
+- HR Round.
+- Offer Received.
+- Rejected.
+- Withdrawn.
+
+Provide:
+
+- Kanban board.
+- Table view.
+- Application analytics.
+- Follow-up reminders.
+- Interview calendar.
+
+Allow importing job details manually or through a supported integration.
+
+Do not scrape protected job sites or submit applications automatically without user approval.
+
+---
+
+17. NOTES, RESOURCES AND DOCUMENT LIBRARY
+
+Create a personal knowledge library.
+
+Features:
+
+- Create notes.
+- Organise notes by subject.
+- Upload PDFs and documents.
+- Bookmark resources.
+- Add code snippets.
+- Attach screenshots.
+- Search content.
+- Ask AI questions about selected documents.
+- Generate flashcards from notes.
+- Generate quizzes from uploaded material.
+
+The user should be able to distinguish between:
+
+1. Personally written notes.
+2. Uploaded source material.
+3. AI-generated explanations.
+
+Provide source references when answering questions about uploaded materials.
+
+---
+
+18. STUDY TIMER AND ACCOUNTABILITY
+
+Add an advanced study tracking module.
+
+Features:
+
+- Pomodoro timer.
+- Custom study sessions.
+- Stopwatch.
+- Session notes.
+- Subject selection.
+- Actual study time.
+- Planned versus actual time.
+- Daily and weekly summaries.
+- Streak tracking.
+- Break reminders.
+
+The system should record genuine study sessions rather than rewarding users for simply keeping the timer running.
+
+Allow missed tasks to be rescheduled.
+
+Use encouraging language instead of guilt or shame.
+
+Provide optional reminder notifications.
+
+---
+
+19. ANALYTICS AND CAREER READINESS
+
+Create a detailed performance analytics dashboard.
+
+Track:
+
+Learning analytics
+
+- Daily hours.
+- Weekly hours.
+- Monthly hours.
+- Topic completion.
+- Quiz accuracy.
+- Revision performance.
+
+Technical analytics
+
+- SQL accuracy.
+- Python coding accuracy.
+- Power BI proficiency.
+- Statistics proficiency.
+- Machine Learning proficiency.
+- Interview scores.
+
+Career analytics
+
+- Applications sent.
+- Interviews attended.
+- Shortlisting rate.
+- Offer status.
+- Skills required in target jobs.
+- Skill gaps.
+
+AI readiness
+
+Create separate readiness indicators:
+
+- Data Analyst readiness.
+- BI Analyst readiness.
+- Data Scientist readiness.
+- Machine Learning Engineer readiness.
+- Applied AI Engineer readiness.
+
+Calculate these readiness measures from transparent, configurable evidence such as skill assessments, projects and interview scores.
+
+Never claim a person is job-ready merely because they have completed a course.
+
+---
+
+20. AI RESOURCE RECOMMENDATION ENGINE
+
+Allow the AI Mentor to recommend learning resources.
+
+Prioritise:
+
+- Official documentation.
+- Free tutorials.
+- Well-known courses.
+- Hands-on coding platforms.
+- GitHub repositories.
+- Real-world datasets.
+
+Provide:
+
+- Resource title.
+- Description.
+- Difficulty.
+- Estimated duration.
+- Relevant roadmap topic.
+- Link.
+- Reason for recommendation.
+
+Avoid inventing links, courses or learning content.
+
+---
+
+21. USER PROFILE AND SETTINGS
+
+Provide:
+
+- Name and profile photo.
+- Education details.
+- Current job status.
+- Current role.
+- Target role.
+- Preferred locations.
+- Joining date.
+- Salary target.
+- Available study hours.
+- Learning preferences.
+- Theme settings.
+- Notifications.
+- AI provider settings.
+- Privacy settings.
+- Data export.
+- Account deletion.
+
+Allow the user to modify their learning capacity.
+
+Before employment:
+
+- Default capacity: 8 hours per day.
+
+After employment:
+
+- Default capacity: 3.5 hours per day.
+
+The application must dynamically adjust schedules when the user changes their availability.
+
+---
+
+22. DATABASE DESIGN
+
+Create an efficient relational database.
+
+Use PostgreSQL through Supabase.
+
+Include entities/tables for:
+
+- profiles
+- user_preferences
+- career_goals
+- roadmap_phases
+- roadmap_milestones
+- roadmap_tasks
+- subjects
+- topics
+- lessons
+- learning_resources
+- study_sessions
+- notes
+- uploaded_documents
+- flashcards
+- quiz_questions
+- quiz_attempts
+- skill_assessments
+- skill_proficiency
+- projects
+- project_milestones
+- coding_problems
+- coding_submissions
+- interview_sessions
+- interview_rounds
+- interview_questions
+- interview_answers
+- interview_evaluations
+- mentor_conversations
+- mentor_messages
+- mentor_memory
+- job_applications
+- reminders
+- notifications
+- user_integrations
+
+Every user-owned record must be protected by proper Row Level Security.
+
+Store timestamps consistently and handle the Asia/Kolkata timezone for the user's schedules and deadlines.
+
+Add database indexes where appropriate.
+
+Use migrations and seed data for the initial career roadmap.
+
+---
+
+23. AI SYSTEM ARCHITECTURE
+
+Use a reusable backend AI service layer.
+
+Do not place direct Gemini calls throughout frontend components.
+
+Create separate modules such as:
+
+- ai/mentor
+- ai/lesson-generator
+- ai/question-generator
+- ai/interview-director
+- ai/technical-interviewer
+- ai/coding-evaluator
+- ai/hr-interviewer
+- ai/interview-evaluator
+- ai/roadmap-advisor
+- ai/resource-recommender
+
+Each module should have:
+
+- Defined responsibilities.
+- Input schemas.
+- Output schemas.
+- Error handling.
+- Timeouts.
+- Usage tracking.
+- Model configuration.
+
+Implement structured response validation using Zod.
+
+Add:
+
+- Request limits.
+- Retry handling where safe.
+- Token usage monitoring.
+- Caching for reusable content.
+- AI cost estimation.
+- Per-user usage limits.
+- Graceful fallback when the model API is unavailable.
+
+Do not let the AI modify completed milestones, assessment scores or user records without appropriate validation and user confirmation.
+
+For interview agents, persist only the information needed for the active session and agreed post-interview reports.
+
+---
+
+24. SECURITY, PRIVACY AND RELIABILITY
+
+Security is mandatory.
+
+Implement:
+
+- Secure authentication.
+- Supabase Row Level Security.
+- Server-side Gemini API keys.
+- Input validation.
+- File upload validation.
+- File size limits.
+- Secure code execution sandbox.
+- API rate limiting.
+- Protection against common web vulnerabilities.
+- Secure session management.
+- Environment variable management.
+- Logging without leaking sensitive content.
+
+For webcam and microphone:
+
+- Request explicit permission.
+- Clearly indicate when recording or streaming is active.
+- Do not record by default.
+- Provide delete controls.
+- Provide text-only alternatives.
+
+Never use webcam or microphone data to make unsupported psychological or personality assessments.
+
+Treat uploaded content and retrieved documents as untrusted data. They must never be allowed to override system instructions or trigger unauthorised operations.
+
+---
+
+25. NOTIFICATIONS AND REMINDERS
+
+Build an optional reminder system.
+
+Examples:
+
+- Daily study reminder.
+- Upcoming milestone reminder.
+- Pending task reminder.
+- Spaced revision reminder.
+- Interview reminder.
+- Job application follow-up.
+- Weekly performance report.
+
+Allow users to enable, disable and customise notifications.
+
+Do not send notifications without user permission.
+
+---
+
+26. ADVANCED FEATURES THAT MAKE CAREERPILOT AI DIFFERENT
+
+Add the following features after the core application is stable.
+
+A. AI Skill Gap Detector
+
+Compare job descriptions against the user's demonstrated skills.
+
+Generate a skill-gap report.
+
+Example:
+
+Target: Junior Data Analyst.
+
+Strong:
+
+- SQL.
+- Python.
+
+Needs improvement:
+
+- Power BI.
+- Advanced Excel.
+- Business communication.
+
+Recommended next actions:
+
+- DAX practice.
+- Dashboard project.
+- Mock business case interview.
+
+B. Job Description Interview Generator
+
+The user pastes a job description.
+
+Gemini analyses:
+
+- Required skills.
+- Preferred skills.
+- Experience expectations.
+- Responsibilities.
+- Interview topics.
+
+Then creates a personalised mock interview based on that exact job description.
+
+C. Adaptive Mock Interview
+
+Increase or decrease interview difficulty based on performance.
+
+If the user performs well, introduce deeper technical questions.
+
+If the user struggles, identify foundational knowledge gaps and provide appropriate practice afterward.
+
+D. Project Code Reviewer
+
+Allow GitHub repository linking or ZIP upload.
+
+Analyse:
+
+- Code structure.
+- Readability.
+- Documentation.
+- Testing.
+- Potential errors.
+- Security concerns.
+- Improvements.
+
+The AI must never claim it ran or tested code unless execution actually occurred.
+
+E. AI Weekly Career Report
+
+Every week, generate a personalised summary:
+
+- What was completed?
+- What was missed?
+- What improved?
+- Which skills are weak?
+- What is the next milestone?
+- What should be changed?
+
+F. AI Interview Question Bank
+
+Build a searchable question library with:
+
+- Difficulty.
+- Technology.
+- Company style.
+- Topic.
+- Interview type.
+- Previous mistakes.
+
+G. Career Salary Tracker
+
+Track:
+
+- Current CTC.
+- Target CTC.
+- Fixed salary.
+- Variable salary.
+- Target role.
+- Estimated career progress.
+
+Salary projections must be labelled as estimates rather than promises.
+
+H. Career Copilot
+
+Add a universal AI assistant available across the platform.
+
+It should understand the current page and context.
+
+For example:
+
+- On the SQL page, it helps with SQL.
+- On the roadmap, it helps with planning.
+- In an interview, it behaves as the interviewer.
+- In Project Lab, it acts as the project mentor.
+
+It must have the appropriate permissions for each mode.
+
+---
+
+27. USER EXPERIENCE AND ACCEPTANCE REQUIREMENTS
+
+The finished application must meet the following requirements.
+
+1. The user can register and log in.
+2. The user profile is saved in the database.
+3. The initial career roadmap is available immediately.
+4. Tasks can be added, completed, edited and rescheduled.
+5. Dashboard analytics reflect actual stored data.
+6. Daily study sessions can be recorded.
+7. AI Mentor can use relevant roadmap and learning context.
+8. The user can upload learning documents.
+9. The user can generate quizzes and flashcards.
+10. The user can practise SQL and Python.
+11. The coding interview environment works.
+12. Code execution uses a secure external sandbox.
+13. Gemini-powered interview simulation works.
+14. Text interview mode works even if microphone permissions are unavailable.
+15. Interview reports are stored and viewable.
+16. Projects can be tracked.
+17. Job applications can be managed.
+18. Theme switching works.
+19. The app works on mobile, tablet and desktop.
+20. Secrets and API keys are never exposed to the browser.
+
+Do not use fake AI responses as a permanent substitute for Gemini integration.
+
+If an API key is missing, show a clear configuration screen and offer a non-AI fallback for relevant features.
+
+---
+
+28. DEVELOPMENT STRATEGY
+
+Build this in manageable phases.
+
+Do not attempt to implement every advanced integration in one uncontrolled code generation step.
+
+Phase 1 – Foundation
+
+- Project setup.
+- UI design system.
+- Authentication.
+- Database schema.
+- User profile.
+- Dashboard.
+- Roadmap module.
+- Study task tracker.
+- Theme switching.
+
+Phase 2 – Learning System
+
+- Learning Hub.
+- Subject and topic management.
+- Notes.
+- Flashcards.
+- Quizzes.
+- Study timer.
+- Learning analytics.
+
+Phase 3 – Gemini AI Mentor
+
+- Secure Gemini integration.
+- Context-aware mentor.
+- Daily plan generator.
+- Personalised explanations.
+- Skill gap analysis.
+- AI recommendations.
+
+Phase 4 – Project Lab and Placement
+
+- Project tracking.
+- GitHub linking.
+- Job tracker.
+- Resource library.
+- Interview preparation content.
+
+Phase 5 – Interview Arena
+
+- Interview orchestration.
+- Coding environment.
+- Secure code execution.
+- Technical interviewer.
+- HR interviewer.
+- Gemini voice interview.
+- Evaluation and reporting.
+
+Phase 6 – Advanced AI Career Copilot
+
+- Adaptive learning.
+- Advanced analytics.
+- RAG-based document tutor.
+- Job description analysis.
+- AI skill gap analysis.
+- Career reports.
+- Performance optimisation.
+
+After each phase:
+
+- Run tests.
+- Check database operations.
+- Validate permissions.
+- Review responsiveness.
+- Fix bugs.
+- Document the implementation.
+
+---
+
+29. FINAL INSTRUCTIONS TO THE CODING AGENT
+
+Think like a product engineer building an application that the user will depend on for several years.
+
+Do not produce:
+
+- A static dashboard.
+- Non-functional cards.
+- Decorative controls.
+- Mock AI responses presented as real.
+- Fake progress statistics.
+- Hardcoded interview scores.
+- Exposed API keys.
+- Insecure code execution.
+- An application that loses information after refresh.
+
+Build a genuinely functional application.
+
+Prioritise usability, reliability, performance, data integrity and AI quality over excessive visual effects.
+
+Use clean architecture, reusable components, proper TypeScript types, database migrations, error handling and meaningful tests.
+
+For the initial version, prioritise a fully functioning roadmap tracker, dashboard, learning hub, AI Mentor and interview preparation system.
+
+Make the application easy to extend as the user's career evolves from Data Analyst to Machine Learning Engineer and Applied AI Engineer.
+
+The final product should feel like having a personal career mentor, teacher, placement coach and interview panel available in one application.
+
+FINAL PRODUCT VISION
+
+CAREERPILOT AI
+
+"Learn with direction. Practise with intelligence. Interview with confidence. Build your career."
+
+The ultimate goal is to help the user:
+
+1. Get their first Data Analyst job in 2027.
+2. Build strong professional experience.
+3. Learn AI/ML alongside employment.
+4. Become an Applied AI / ML Engineer.
+5. Work towards the ₹20 LPA career target.
+
+Build the application to support that entire journey.

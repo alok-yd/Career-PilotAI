@@ -1,0 +1,6 @@
+{
+  "name": "CareerPilot AI",
+  "description": "Your personal AI career mentor, learning tracker, placement preparation hub, and intelligent interview simulation platform.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

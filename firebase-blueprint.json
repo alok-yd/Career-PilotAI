@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile, career goals, availability, and theme preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "education": { "type": "string", "maxLength": 200 },
+        "currentStatus": { "type": "string", "enum": ["student", "employed", "job_searching"] },
+        "currentRole": { "type": "string", "maxLength": 120 },
+        "targetRole": { "type": "string", "maxLength": 120 },
+        "longTermRole": { "type": "string", "maxLength": 120 },
+        "programmingLevel": { "type": "string", "maxLength": 60 },
+        "bestLanguage": { "type": "string", "maxLength": 60 },
+        "sqlLevel": { "type": "string", "maxLength": 60 },
+        "prepStartDate": { "type": "string", "maxLength": 32 },
+        "joiningDate": { "type": "string", "maxLength": 32 },
+        "targetFirstJobWindow": { "type": "string", "maxLength": 60 },
+        "salaryTargetLpa": { "type": "number" },
+        "currentCtcLpa": { "type": "number" },
+        "preEmploymentHours": { "type": "number" },
+        "postEmploymentHours": { "type": "number" },
+        "preferredLocations": { "type": "array" },
+        "applicationTarget": { "type": "number" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "preferredModel": { "type": "string", "maxLength": 64 },
+        "remindersEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "currentStatus", "targetRole", "joiningDate", "theme", "createdAt", "updatedAt"]
+    },
+    "UserWorkspaceState": {
+      "title": "UserWorkspaceState",
+      "description": "Compact synchronized workspace snapshot metadata and custom collection documents.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "kind": { "type": "string", "maxLength": 48 },
+        "title": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "maxLength": 48 },
+        "payload": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "title", "payload", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user profile and career configuration owned strictly by userId."
+    },
+    "/users/{userId}/records/{recordId}": {
+      "schema": { "$ref": "UserWorkspaceState" },
+      "description": "User-owned career records (roadmap tasks, study sessions, projects, jobs, notes, flashcards, quiz attempts, coding submissions, interview reports, mentor memory)."
+    }
+  }
+}
